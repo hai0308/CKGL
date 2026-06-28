@@ -1,0 +1,75 @@
+<view class="page safe-bottom">
+  <view class="page-head">
+    <view class="head-copy">
+      <view class="eyebrow">物料档案</view>
+      <view class="title">{{id ? '编辑物料' : '新增物料'}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section-title">基础信息</view>
+    <view class="field">
+      <view class="label">物料编码</view>
+      <view class="code-row">
+        <input class="input" value="{{form.code}}" data-field="code" bindinput="onInput" placeholder="例如 WIRE-001" />
+        <button class="btn btn-ghost scan-code" bindtap="scanCode">扫码</button>
+      </view>
+    </view>
+    <view class="field">
+      <view class="label">物料名称</view>
+      <input class="input" value="{{form.name}}" data-field="name" bindinput="onInput" placeholder="物料名称" />
+    </view>
+    <view class="field">
+      <view class="label">分类</view>
+      <picker class="picker picker-text" mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view>{{form.category}}</view>
+      </picker>
+    </view>
+    <view class="field">
+      <view class="label">型号规格</view>
+      <input class="input" value="{{form.model}}" data-field="model" bindinput="onInput" placeholder="型号规格" />
+    </view>
+    <view class="field">
+      <view class="label">价格</view>
+      <input class="input" type="digit" value="{{form.price}}" data-field="price" bindinput="onInput" placeholder="单价" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section-title">库存设置</view>
+    <view class="two-col">
+      <view class="field">
+        <view class="label">单位</view>
+        <input class="input" value="{{form.unit}}" data-field="unit" bindinput="onInput" placeholder="pcs" />
+      </view>
+      <view class="field">
+        <view class="label">最低库存</view>
+        <input class="input" type="number" value="{{form.minStock}}" data-field="minStock" bindinput="onInput" />
+      </view>
+    </view>
+    <view class="field" wx:if="{{!id}}">
+      <view class="label">初始库存</view>
+      <input class="input" type="number" value="{{form.stock}}" data-field="stock" bindinput="onInput" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section-title">来源与库位</view>
+    <view class="two-col">
+      <view class="field">
+        <view class="label">供应商</view>
+        <input class="input" value="{{form.supplierName}}" data-field="supplierName" bindinput="onInput" placeholder="供应商名称" />
+      </view>
+      <view class="field">
+        <view class="label">库位</view>
+        <input class="input" value="{{form.locationName}}" data-field="locationName" bindinput="onInput" placeholder="库位名称" />
+      </view>
+    </view>
+    <view class="field">
+      <view class="label">备注</view>
+      <textarea class="textarea" value="{{form.remark}}" data-field="remark" bindinput="onInput" placeholder="备注" />
+    </view>
+  </view>
+
+  <button class="btn btn-primary" loading="{{loading}}" bindtap="save">保存物料</button>
+</view>

@@ -1,0 +1,96 @@
+.count-pill {
+  min-width: 96rpx;
+  height: 56rpx;
+  padding: 0 18rpx;
+  border-radius: 8rpx;
+  color: #1f7a5b;
+  background: #e7f5ee;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 800;
+  line-height: 56rpx;
+}
+
+.filter-card {
+  margin-bottom: 20rpx;
+  padding: 20rpx;
+  border: 1rpx solid #e4e9ef;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.filter-row {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.filter-row .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.picker-text {
+  flex: 0 0 180rpx;
+  display: flex;
+  align-items: center;
+}
+
+.order-card {
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  border: 1rpx solid #e4e9ef;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.order-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 18rpx;
+}
+
+.order-no {
+  color: #2f6ea5;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.supplier {
+  margin-top: 10rpx;
+  overflow: hidden;
+  color: #18222f;
+  font-size: 32rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.summary-row {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 22rpx;
+}
+
+.summary-cell {
+  flex: 1;
+  min-width: 0;
+  padding: 14rpx;
+  border-radius: 8rpx;
+  background: #f7f9fb;
+}
+
+.summary-label {
+  margin-bottom: 8rpx;
+  color: #8a95a5;
+  font-size: 20rpx;
+}
+
+.summary-value {
+  overflow: hidden;
+  color: #263241;
+  font-size: 23rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

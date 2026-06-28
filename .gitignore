@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+miniprogram_npm/
+
+# WeChat Developer Tools local files
+project.private.config.json
+.idea/
+.vscode/
+
+# CloudBase and build artifacts
+cloudfunctions/**/node_modules/
+cloudfunctions/**/tmp/
+cloudfunctions/**/dist/
+cloudfunctions/**/build/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db

@@ -1,0 +1,92 @@
+.warning-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 164rpx;
+  margin: 4rpx 0 22rpx;
+  padding: 28rpx;
+  border-radius: 8rpx;
+  background: #fff7e9;
+  border: 1rpx solid #f1d5a8;
+}
+
+.head-subtitle {
+  margin-top: 10rpx;
+  color: #7a5a2f;
+  font-size: 24rpx;
+}
+
+.refresh-btn {
+  min-width: 112rpx;
+  height: 64rpx;
+  border-radius: 8rpx;
+  color: #ffffff;
+  background: #9a5a12;
+  font-weight: 700;
+}
+
+.item-card {
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  border: 1rpx solid #f1d5a8;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.item-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 18rpx;
+}
+
+.item-code {
+  color: #9a5a12;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.item-name {
+  margin-top: 10rpx;
+  overflow: hidden;
+  color: #18222f;
+  font-size: 32rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-line {
+  margin-top: 8rpx;
+  overflow: hidden;
+  font-size: 24rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.alert-stock {
+  min-width: 124rpx;
+  padding: 14rpx;
+  border-radius: 8rpx;
+  text-align: center;
+  background: #ffe6e6;
+}
+
+.stock-low {
+  color: #b84040;
+  font-size: 44rpx;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stock-caption {
+  margin-top: 8rpx;
+  color: #8a4b4b;
+  font-size: 20rpx;
+}
+
+.alert-line {
+  display: flex;
+  gap: 12rpx;
+  flex-wrap: wrap;
+  margin: 22rpx 0;
+}

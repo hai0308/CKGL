@@ -1,0 +1,37 @@
+<view class="page safe-bottom">
+  <view class="scan-panel" bindtap="scan">
+    <view class="scan-icon">⌕</view>
+    <view class="scan-title">扫描物料编码</view>
+    <view class="scan-subtitle">支持 WIRE-001 这类物料编码</view>
+  </view>
+
+  <view class="search-card">
+    <view class="search-row">
+      <input class="input" value="{{code}}" placeholder="例如 WIRE-001" bindinput="onCodeInput" confirm-type="search" bindconfirm="findItem" />
+      <button class="search-btn" bindtap="findItem">查询</button>
+    </view>
+  </view>
+
+  <view wx:if="{{item}}" class="result-card">
+    <view class="row between">
+      <view class="item-main">
+        <view class="mono item-code">{{item.code}}</view>
+        <view class="item-name">{{item.name}}</view>
+        <view class="muted item-line">{{item.model || '无型号规格'}}</view>
+      </view>
+      <view class="stock-box">
+        <view class="stock">{{item.stock}}</view>
+        <view class="stock-caption">当前库存</view>
+      </view>
+    </view>
+    <view class="meta-row">
+      <view class="tag tag-blue">{{item.category}}</view>
+      <view class="tag tag-warning">最低 {{item.minStock}}</view>
+      <view class="tag tag-gray">{{item.locationName || '未设库位'}}</view>
+    </view>
+    <view class="btn-row" wx:if="{{canStock}}">
+      <button class="btn btn-secondary" bindtap="stockIn">入库</button>
+      <button class="btn btn-danger" bindtap="stockOut">出库</button>
+    </view>
+  </view>
+</view>

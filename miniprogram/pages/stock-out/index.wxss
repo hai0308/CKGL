@@ -1,0 +1,83 @@
+.code-row {
+  display: flex;
+  align-items: center;
+}
+
+.code-row .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.scan-code,
+.find-btn {
+  min-height: 88rpx;
+}
+
+.scan-code {
+  flex: 0 0 120rpx;
+  width: 120rpx;
+  margin-left: 12rpx;
+}
+
+.find-btn {
+  margin-top: 8rpx;
+}
+
+.selected-card {
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  border: 1rpx solid #f0c2c2;
+  border-radius: 8rpx;
+  background: #fff7f7;
+}
+
+.selected-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 18rpx;
+}
+
+.item-code {
+  color: #b84040;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.item-name {
+  margin-top: 10rpx;
+  overflow: hidden;
+  color: #18222f;
+  font-size: 32rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.item-model {
+  margin-top: 8rpx;
+  overflow: hidden;
+  font-size: 24rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stock-box {
+  min-width: 132rpx;
+  padding: 14rpx;
+  border-radius: 8rpx;
+  text-align: center;
+  background: #ffffff;
+}
+
+.stock {
+  color: #b84040;
+  font-size: 42rpx;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stock-caption {
+  margin-top: 8rpx;
+  color: #697386;
+  font-size: 20rpx;
+}

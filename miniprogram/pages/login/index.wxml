@@ -1,0 +1,15 @@
+<view class="login-page">
+  <view class="brand-panel">
+    <view class="brand-mark">仓</view>
+    <view class="brand-title">电子仓库管理</view>
+    <view class="brand-subtitle">物料建档、库存出入库、流水追踪</view>
+  </view>
+
+  <view class="login-card">
+    <view class="login-title">内部账号登录</view>
+    <view class="login-copy">使用当前微信身份进入系统，首次登录会自动创建内部账号。</view>
+    <button class="btn btn-primary login-btn" loading="{{loading}}" bindtap="onLogin">登录系统</button>
+  </view>
+
+  <view class="login-footer">CloudBase 云开发 · 原生微信小程序</view>
+</view>

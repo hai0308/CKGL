@@ -1,0 +1,40 @@
+<view class="page safe-bottom" wx:if="{{order}}">
+  <view class="page-head">
+    <view class="head-copy">
+      <view class="eyebrow">{{order.orderNo}}</view>
+      <view class="title">采购到货</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="supplier">{{order.supplierName}}</view>
+    <view class="muted">只填写本次实际到货数量，提交后会自动入库并生成库存流水。</view>
+  </view>
+
+  <view wx:for="{{receiveLines}}" wx:key="index" wx:for-index="rowIndex" class="line-card">
+    <view class="row between">
+      <view class="line-main">
+        <view class="mono item-code">{{item.itemCode}}</view>
+        <view class="item-name">{{item.itemName}}</view>
+        <view class="muted spec">{{item.spec || '无规格'}}</view>
+      </view>
+      <view class="tag {{item.remainingQty > 0 ? 'tag-blue' : ''}}">未到 {{item.remainingQty}}</view>
+    </view>
+    <view class="qty-row">
+      <view class="qty-info">
+        <view class="muted">采购 {{item.quantity}} {{item.unit}}，已到 {{item.receivedQty}}</view>
+      </view>
+      <input class="input qty-input" type="digit" value="{{item.receiveQty}}" data-index="{{rowIndex}}" bindinput="onQtyInput" placeholder="本次到货" />
+      <button class="fill-btn" data-index="{{rowIndex}}" bindtap="fillRemaining">全到</button>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="label">备注</view>
+      <textarea class="textarea" value="{{remark}}" bindinput="onRemarkInput" placeholder="到货批次、送货单号等" />
+    </view>
+  </view>
+
+  <button class="btn btn-primary" loading="{{loading}}" bindtap="submit">提交到货入库</button>
+</view>

@@ -1,0 +1,159 @@
+.detail-head {
+  margin: 8rpx 0 20rpx;
+  padding: 28rpx;
+  border-radius: 8rpx;
+  color: #ffffff;
+  background: #263241;
+}
+
+.order-no {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.supplier {
+  margin-top: 12rpx;
+  color: #ffffff;
+  font-size: 38rpx;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.head-meta {
+  margin-top: 18rpx;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 24rpx;
+}
+
+.form-section-title {
+  margin-bottom: 18rpx;
+  color: #263241;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.info-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+
+.info-cell {
+  flex: none;
+  width: 302rpx;
+  padding: 14rpx;
+  border-radius: 8rpx;
+  background: #f7f9fb;
+}
+
+.info-label,
+.grid-label {
+  margin-bottom: 8rpx;
+  color: #8a95a5;
+  font-size: 20rpx;
+}
+
+.info-value,
+.grid-value {
+  overflow: hidden;
+  color: #263241;
+  font-size: 23rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.terms {
+  margin-top: 18rpx;
+}
+
+.line-card {
+  margin-bottom: 18rpx;
+  padding: 22rpx;
+  border: 1rpx solid #e4e9ef;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.line-main {
+  flex: 1;
+  min-width: 0;
+  padding-right: 18rpx;
+}
+
+.item-code {
+  color: #2f6ea5;
+  font-size: 23rpx;
+  font-weight: 800;
+}
+
+.item-name {
+  margin-top: 10rpx;
+  overflow: hidden;
+  color: #18222f;
+  font-size: 30rpx;
+  font-weight: 900;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spec {
+  margin-top: 8rpx;
+  overflow: hidden;
+  font-size: 23rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.line-amount {
+  min-width: 112rpx;
+  color: #1f7a5b;
+  text-align: right;
+  font-size: 32rpx;
+  font-weight: 900;
+}
+
+.line-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12rpx;
+  margin-top: 20rpx;
+}
+
+.line-grid > view {
+  min-width: 0;
+  padding: 12rpx;
+  border-radius: 8rpx;
+  background: #f7f9fb;
+}
+
+.line-remark {
+  margin-top: 14rpx;
+  line-height: 1.5;
+}
+
+.total-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  border-radius: 8rpx;
+  color: #ffffff;
+  background: #1f7a5b;
+  font-weight: 800;
+}
+
+.total-value {
+  font-size: 40rpx;
+  font-weight: 900;
+}
+
+.remark {
+  line-height: 1.5;
+}
+
+.action-row {
+  margin-bottom: 16rpx;
+}

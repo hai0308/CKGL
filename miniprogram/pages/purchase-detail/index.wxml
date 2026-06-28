@@ -1,0 +1,103 @@
+<view class="page safe-bottom" wx:if="{{order}}">
+  <view class="detail-head">
+    <view class="mono order-no">{{order.orderNo}}</view>
+    <view class="supplier">{{order.supplierName}}</view>
+    <view class="row between head-meta">
+      <view>{{order.orderDateText}}</view>
+      <view class="tag {{order.status === 'canceled' ? 'tag-gray' : order.status === 'completed' ? '' : 'tag-blue'}}">{{order.statusLabel}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section-title">采购商信息</view>
+    <view class="info-grid">
+      <view class="info-cell">
+        <view class="info-label">公司名称</view>
+        <view class="info-value">{{order.buyerCompanyName || '未填'}}</view>
+      </view>
+      <view class="info-cell">
+        <view class="info-label">电话</view>
+        <view class="info-value">{{order.buyerPhone || '未填'}}</view>
+      </view>
+      <view class="info-cell">
+        <view class="info-label">传真</view>
+        <view class="info-value">{{order.buyerFax || '未填'}}</view>
+      </view>
+    </view>
+    <view class="muted terms">地址：{{order.buyerAddress || '未填'}}</view>
+  </view>
+
+  <view class="card">
+    <view class="form-section-title">供应商信息</view>
+    <view class="info-grid">
+      <view class="info-cell">
+        <view class="info-label">联系人</view>
+        <view class="info-value">{{order.supplierContact || '未填'}}</view>
+      </view>
+      <view class="info-cell">
+        <view class="info-label">电话</view>
+        <view class="info-value">{{order.supplierPhone || '未填'}}</view>
+      </view>
+      <view class="info-cell">
+        <view class="info-label">传真</view>
+        <view class="info-value">{{order.supplierFax || '未填'}}</view>
+      </view>
+      <view class="info-cell">
+        <view class="info-label">币别</view>
+        <view class="info-value">{{order.currency || 'RMB'}}</view>
+      </view>
+    </view>
+    <view class="muted terms">付款条件：{{order.paymentTerms || '未填'}}</view>
+  </view>
+
+  <view class="section-title">采购明细</view>
+  <view wx:for="{{order.items}}" wx:key="index" class="line-card">
+    <view class="row between">
+      <view class="line-main">
+        <view class="mono item-code">{{item.itemCode}}</view>
+        <view class="item-name">{{item.itemName}}</view>
+        <view class="muted spec">{{item.spec || '无规格'}}</view>
+      </view>
+      <view class="line-amount">{{item.amount}}</view>
+    </view>
+    <view class="line-grid">
+      <view>
+        <view class="grid-label">数量</view>
+        <view class="grid-value">{{item.quantity}} {{item.unit}}</view>
+      </view>
+      <view>
+        <view class="grid-label">已到</view>
+        <view class="grid-value">{{item.receivedQty || 0}}</view>
+      </view>
+      <view>
+        <view class="grid-label">未到</view>
+        <view class="grid-value">{{item.remainingQty}}</view>
+      </view>
+      <view>
+        <view class="grid-label">交期</view>
+        <view class="grid-value">{{item.deliveryDate || '未填'}}</view>
+      </view>
+    </view>
+    <view class="muted line-remark" wx:if="{{item.remark}}">备注：{{item.remark}}</view>
+  </view>
+
+  <view class="total-card">
+    <view>合计金额</view>
+    <view class="total-value">{{order.totalAmount}}</view>
+  </view>
+
+  <view class="card" wx:if="{{order.remark}}">
+    <view class="form-section-title">备注</view>
+    <view class="muted remark">{{order.remark}}</view>
+  </view>
+
+  <view class="btn-row action-row">
+    <button class="btn btn-secondary" bindtap="exportOrder">导出订单</button>
+    <button wx:if="{{canManage && order.status === 'draft'}}" class="btn btn-primary" bindtap="submitOrder">确认下单</button>
+  </view>
+  <view class="btn-row action-row">
+    <button wx:if="{{canManage && order.status === 'draft'}}" class="btn btn-ghost" bindtap="editOrder">编辑草稿</button>
+    <button wx:if="{{canReceive && (order.status === 'ordered' || order.status === 'partial')}}" class="btn btn-primary" bindtap="receiveOrder">到货入库</button>
+  </view>
+  <button wx:if="{{canManage && order.status !== 'completed' && order.status !== 'canceled'}}" class="btn btn-danger" loading="{{loading}}" bindtap="cancelOrder">取消采购单</button>
+</view>

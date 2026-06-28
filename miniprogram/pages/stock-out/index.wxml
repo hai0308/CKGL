@@ -1,0 +1,46 @@
+<view class="page safe-bottom">
+  <view class="page-head">
+    <view class="head-copy">
+      <view class="eyebrow">库存操作</view>
+      <view class="title">出库</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="label">物料编码</view>
+      <view class="code-row">
+        <input class="input" value="{{code}}" data-field="code" bindinput="onInput" placeholder="例如 WIRE-001" confirm-type="search" bindconfirm="findItem" />
+        <button class="btn btn-ghost scan-code" bindtap="scan">扫码</button>
+      </view>
+    </view>
+    <button class="btn btn-subtle find-btn" bindtap="findItem">查询物料</button>
+  </view>
+
+  <view wx:if="{{item}}" class="selected-card">
+    <view class="row between">
+      <view class="selected-main">
+        <view class="mono item-code">{{item.code}}</view>
+        <view class="item-name">{{item.name}}</view>
+        <view class="muted item-model">{{item.model || '无型号规格'}}</view>
+      </view>
+      <view class="stock-box">
+        <view class="stock">{{item.stock}}</view>
+        <view class="stock-caption">可用库存</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="label">出库数量</view>
+      <input class="input" type="number" value="{{quantity}}" data-field="quantity" bindinput="onInput" placeholder="请输入数量" />
+    </view>
+    <view class="field">
+      <view class="label">备注</view>
+      <textarea class="textarea" value="{{remark}}" data-field="remark" bindinput="onInput" placeholder="用途、领用人或说明" />
+    </view>
+  </view>
+
+  <button class="btn btn-danger" loading="{{loading}}" bindtap="submit">提交出库</button>
+</view>

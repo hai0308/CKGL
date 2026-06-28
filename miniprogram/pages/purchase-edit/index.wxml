@@ -1,0 +1,155 @@
+<view class="page safe-bottom">
+  <view class="page-head">
+    <view class="head-copy">
+      <view class="eyebrow">采购管理</view>
+      <view class="title">{{id ? '编辑采购单' : '新建采购单'}}</view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section-title">订单信息</view>
+    <view class="two-col">
+      <view class="field">
+        <view class="label">订购单号</view>
+        <input class="input" value="{{form.orderNo}}" data-field="orderNo" bindinput="onInput" placeholder="保存时自动生成" disabled="{{!id}}" />
+      </view>
+      <view class="field">
+        <view class="label">订购日期</view>
+        <input class="input" value="{{form.orderDate}}" data-field="orderDate" bindinput="onInput" placeholder="YYYY-MM-DD" />
+      </view>
+    </view>
+    <view class="two-col">
+      <view class="field">
+        <view class="label">交易币别</view>
+        <input class="input" value="{{form.currency}}" data-field="currency" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">采购员</view>
+        <input class="input" value="{{form.buyerName}}" data-field="buyerName" bindinput="onInput" />
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section-title">采购商信息</view>
+    <view class="field">
+      <view class="label">公司名称</view>
+      <input class="input" value="{{form.buyerCompanyName}}" data-field="buyerCompanyName" bindinput="onInput" placeholder="采购商公司名称" />
+    </view>
+    <view class="field">
+      <view class="label">地址</view>
+      <input class="input" value="{{form.buyerAddress}}" data-field="buyerAddress" bindinput="onInput" placeholder="采购商地址" />
+    </view>
+    <view class="two-col">
+      <view class="field">
+        <view class="label">电话</view>
+        <input class="input" value="{{form.buyerPhone}}" data-field="buyerPhone" bindinput="onInput" placeholder="采购商电话" />
+      </view>
+      <view class="field">
+        <view class="label">传真</view>
+        <input class="input" value="{{form.buyerFax}}" data-field="buyerFax" bindinput="onInput" placeholder="可填" />
+      </view>
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="form-section-title">供应商</view>
+    <view class="field">
+      <view class="label">供应商全称</view>
+      <input class="input" value="{{form.supplierName}}" data-field="supplierName" bindinput="onInput" placeholder="供应商名称" />
+    </view>
+    <view class="two-col">
+      <view class="field">
+        <view class="label">供应商代码</view>
+        <input class="input" value="{{form.supplierCode}}" data-field="supplierCode" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">联络人</view>
+        <input class="input" value="{{form.supplierContact}}" data-field="supplierContact" bindinput="onInput" />
+      </view>
+    </view>
+    <view class="two-col">
+      <view class="field">
+        <view class="label">电话</view>
+        <input class="input" value="{{form.supplierPhone}}" data-field="supplierPhone" bindinput="onInput" />
+      </view>
+      <view class="field">
+        <view class="label">传真</view>
+        <input class="input" value="{{form.supplierFax}}" data-field="supplierFax" bindinput="onInput" />
+      </view>
+    </view>
+    <view class="field">
+      <view class="label">付款条件</view>
+      <input class="input" value="{{form.paymentTerms}}" data-field="paymentTerms" bindinput="onInput" />
+    </view>
+  </view>
+
+  <view class="row between section-row">
+    <view class="section-title inline-title">采购明细</view>
+    <button class="text-link" bindtap="addLine">添加一行</button>
+  </view>
+
+  <view wx:for="{{form.items}}" wx:key="index" wx:for-index="index" class="line-card">
+    <view class="row between line-head">
+      <view class="line-title">第 {{index + 1}} 行</view>
+      <button class="line-remove" data-index="{{index}}" bindtap="removeLine">删除</button>
+    </view>
+    <view class="field">
+      <view class="label">物料编码</view>
+      <view class="code-row">
+        <input class="input" value="{{item.itemCode}}" data-index="{{index}}" data-field="itemCode" bindinput="onLineInput" placeholder="例如 DZ001" />
+        <button class="btn btn-ghost fill-btn" data-index="{{index}}" bindtap="fillItem">带出</button>
+      </view>
+    </view>
+    <view class="field">
+      <view class="label">品名</view>
+      <input class="input" value="{{item.itemName}}" data-index="{{index}}" data-field="itemName" bindinput="onLineInput" />
+    </view>
+    <view class="field">
+      <view class="label">规格</view>
+      <input class="input" value="{{item.spec}}" data-index="{{index}}" data-field="spec" bindinput="onLineInput" />
+    </view>
+    <view class="three-col">
+      <view class="field">
+        <view class="label">单位</view>
+        <input class="input" value="{{item.unit}}" data-index="{{index}}" data-field="unit" bindinput="onLineInput" />
+      </view>
+      <view class="field">
+        <view class="label">单价</view>
+        <input class="input" type="digit" value="{{item.price}}" data-index="{{index}}" data-field="price" bindinput="onLineInput" />
+      </view>
+      <view class="field">
+        <view class="label">数量</view>
+        <input class="input" type="digit" value="{{item.quantity}}" data-index="{{index}}" data-field="quantity" bindinput="onLineInput" />
+      </view>
+    </view>
+    <view class="two-col">
+      <view class="field">
+        <view class="label">交货日期</view>
+        <input class="input" value="{{item.deliveryDate}}" data-index="{{index}}" data-field="deliveryDate" bindinput="onLineInput" placeholder="YYYY/M/D" />
+      </view>
+      <view class="field">
+        <view class="label">小计金额</view>
+        <view class="amount-box">{{item.amount || 0}}</view>
+      </view>
+    </view>
+    <view class="field">
+      <view class="label">备注</view>
+      <input class="input" value="{{item.remark}}" data-index="{{index}}" data-field="remark" bindinput="onLineInput" placeholder="本行物料备注" />
+    </view>
+  </view>
+
+  <view class="total-card">
+    <view>合计金额</view>
+    <view class="total-value">{{totalAmount}}</view>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <view class="label">备注</view>
+      <textarea class="textarea" value="{{form.remark}}" data-field="remark" bindinput="onInput" placeholder="采购说明或特殊要求" />
+    </view>
+  </view>
+
+  <button class="btn btn-primary" loading="{{loading}}" bindtap="save">保存采购单</button>
+</view>

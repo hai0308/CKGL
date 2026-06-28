@@ -1,0 +1,68 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/home/index",
+    "pages/items/index",
+    "pages/item-edit/index",
+    "pages/scan/index",
+    "pages/stock-in/index",
+    "pages/stock-out/index",
+    "pages/stock-check/index",
+    "pages/purchase-list/index",
+    "pages/purchase-edit/index",
+    "pages/purchase-detail/index",
+    "pages/purchase-receive/index",
+    "pages/records/index",
+    "pages/low-stock/index",
+    "pages/mine/index",
+    "pages/user-admin/index"
+  ],
+  "window": {
+    "backgroundColor": "#F4F6F8",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "navigationBarTitleText": "仓库管理",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#7A8594",
+    "selectedColor": "#1F7A5B",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "images/icons/home.png",
+        "selectedIconPath": "images/icons/home-active.png"
+      },
+      {
+        "pagePath": "pages/items/index",
+        "text": "物料",
+        "iconPath": "images/icons/goods.png",
+        "selectedIconPath": "images/icons/goods-active.png"
+      },
+      {
+        "pagePath": "pages/records/index",
+        "text": "流水",
+        "iconPath": "images/icons/business.png",
+        "selectedIconPath": "images/icons/business-active.png"
+      },
+      {
+        "pagePath": "pages/low-stock/index",
+        "text": "预警",
+        "iconPath": "images/icons/examples.png",
+        "selectedIconPath": "images/icons/examples-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "images/icons/usercenter.png",
+        "selectedIconPath": "images/icons/usercenter-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2",
+  "lazyCodeLoading": "requiredComponents"
+}

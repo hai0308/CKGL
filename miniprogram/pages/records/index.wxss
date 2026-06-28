@@ -1,0 +1,133 @@
+.count-pill {
+  min-width: 96rpx;
+  height: 56rpx;
+  padding: 0 18rpx;
+  border-radius: 8rpx;
+  color: #2f6ea5;
+  background: #e8f1fb;
+  text-align: center;
+  font-size: 24rpx;
+  font-weight: 800;
+  line-height: 56rpx;
+}
+
+.filter-card {
+  margin-bottom: 22rpx;
+  padding: 20rpx;
+  border: 1rpx solid #e4e9ef;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.filter-row .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.filter-row .picker {
+  flex: 0 0 176rpx;
+  width: 176rpx;
+  margin-left: 12rpx;
+}
+
+.picker-text {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.record-card {
+  margin-bottom: 18rpx;
+  padding: 24rpx;
+  border: 1rpx solid #e4e9ef;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.record-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.record-title {
+  flex: 1;
+  min-width: 0;
+  padding-right: 18rpx;
+}
+
+.record-code {
+  color: #2f6ea5;
+  font-size: 24rpx;
+  font-weight: 800;
+}
+
+.record-name {
+  margin-top: 8rpx;
+  overflow: hidden;
+  color: #18222f;
+  font-size: 31rpx;
+  font-weight: 800;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spec,
+.info-line {
+  margin-top: 10rpx;
+  font-size: 24rpx;
+}
+
+.stock-flow {
+  display: flex;
+  align-items: center;
+  margin-top: 22rpx;
+}
+
+.flow-cell {
+  flex: 1;
+  min-width: 0;
+  min-height: 92rpx;
+  padding: 14rpx;
+  border-radius: 8rpx;
+  background: #f7f9fb;
+}
+
+.qty-cell {
+  background: #f4fbf7;
+}
+
+.flow-label {
+  color: #8a95a5;
+  font-size: 20rpx;
+}
+
+.flow-value {
+  margin-top: 8rpx;
+  color: #18222f;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.flow-arrow {
+  flex: 0 0 40rpx;
+  color: #8a95a5;
+  text-align: center;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.remark {
+  margin-top: 12rpx;
+  padding: 14rpx;
+  border-radius: 8rpx;
+  color: #4e5d70;
+  background: #f7f9fb;
+  font-size: 24rpx;
+}

@@ -1,0 +1,27 @@
+<view class="page safe-bottom">
+  <view class="profile-card">
+    <image class="avatar" src="/images/icons/avatar.png" mode="aspectFill" />
+    <view class="profile-main">
+      <view class="title">{{user.name || '内部用户'}}</view>
+      <view class="openid mono">{{user.openid}}</view>
+      <view class="tag role-tag">{{roleName}}</view>
+    </view>
+  </view>
+
+  <view class="info-card">
+    <view class="row between info-row">
+      <view class="info-label">账号状态</view>
+      <view class="tag {{user.active ? '' : 'tag-danger'}}">{{user.active ? '启用' : '停用'}}</view>
+    </view>
+    <view class="row between info-row">
+      <view class="info-label">创建时间</view>
+      <view class="muted">{{user.createdAtText}}</view>
+    </view>
+  </view>
+
+  <button wx:if="{{canManageUsers}}" class="btn btn-primary action-btn" bindtap="goUserAdmin">用户管理</button>
+  <button wx:if="{{canManageUsers}}" class="btn btn-secondary action-btn" bindtap="exportItems">导出物料清单</button>
+  <button wx:if="{{canManageUsers}}" class="btn btn-secondary action-btn" bindtap="exportRecords">导出库存流水</button>
+  <button class="btn btn-subtle action-btn" bindtap="refreshUser">刷新账号</button>
+  <button class="btn btn-ghost action-btn" bindtap="logout">退出登录</button>
+</view>

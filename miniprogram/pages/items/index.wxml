@@ -1,0 +1,65 @@
+<view class="page safe-bottom">
+  <view class="page-head">
+    <view class="head-copy">
+      <view class="eyebrow">物料档案</view>
+      <view class="title">物料列表</view>
+    </view>
+    <view class="count-pill">{{items.length}} 项</view>
+  </view>
+
+  <view class="toolbar">
+    <view class="search-row">
+      <input class="input search-input" placeholder="编码、名称、型号规格" value="{{keyword}}" bindinput="onKeywordInput" confirm-type="search" bindconfirm="loadItems" />
+      <button class="search-btn" bindtap="loadItems">搜索</button>
+    </view>
+    <view class="btn-row top-actions">
+      <button class="btn btn-primary" wx:if="{{canManage}}" bindtap="addItem">新增物料</button>
+      <button class="btn btn-ghost" bindtap="goScan">扫码查询</button>
+    </view>
+    <button wx:if="{{canManage}}" class="btn btn-ghost inactive-btn" bindtap="toggleShowInactive">{{showInactive ? '隐藏停用物料' : '显示停用物料'}}</button>
+  </view>
+
+  <view wx:if="{{items.length === 0}}" class="empty">暂无物料</view>
+
+  <view wx:for="{{items}}" wx:key="_id" class="item-card">
+    <view class="item-top">
+      <view class="item-main" bindtap="editItem" data-id="{{item._id}}">
+        <view class="code-line">
+          <text class="mono item-code">{{item.code}}</text>
+          <text wx:if="{{item.active}}" class="tag {{item.isLowStock ? 'tag-danger' : 'tag-blue'}}">{{item.isLowStock ? '低库存' : '正常'}}</text>
+          <text wx:else class="tag tag-gray">已停用</text>
+        </view>
+        <view class="item-name">{{item.name}}</view>
+        <view class="muted item-line">{{item.model || '无型号规格'}}</view>
+      </view>
+      <view class="stock-box {{item.isLowStock ? 'stock-box-low' : ''}}">
+        <view class="stock">{{item.stock}}</view>
+        <view class="stock-unit">{{item.unit || 'pcs'}}</view>
+      </view>
+    </view>
+
+    <view class="meta-grid">
+      <view class="meta-cell">
+        <view class="meta-label">分类</view>
+        <view class="meta-value">{{item.category || '未分类'}}</view>
+      </view>
+      <view class="meta-cell">
+        <view class="meta-label">库位</view>
+        <view class="meta-value">{{item.locationName || '未设库位'}}</view>
+      </view>
+      <view class="meta-cell">
+        <view class="meta-label">最低库存</view>
+        <view class="meta-value">{{item.minStock}}</view>
+      </view>
+    </view>
+
+    <view class="btn-row item-actions" wx:if="{{canStock && item.active}}">
+      <button class="btn btn-secondary" bindtap="stockIn" data-id="{{item._id}}">入库</button>
+      <button class="btn btn-danger" bindtap="stockOut" data-id="{{item._id}}">出库</button>
+    </view>
+    <view class="btn-row item-actions" wx:if="{{canManage}}">
+      <button class="btn btn-ghost" wx:if="{{item.active}}" bindtap="stockCheck" data-id="{{item._id}}">盘点</button>
+      <button class="btn {{item.active ? 'btn-danger' : 'btn-primary'}}" bindtap="toggleActive" data-id="{{item._id}}" data-index="{{index}}">{{item.active ? '停用' : '启用'}}</button>
+    </view>
+  </view>
+</view>

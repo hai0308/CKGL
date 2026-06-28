@@ -1,0 +1,89 @@
+<view class="page safe-bottom">
+  <view class="dashboard-head">
+    <view class="head-copy">
+      <view class="eyebrow">{{roleName}}</view>
+      <view class="title">仓库总览</view>
+      <view class="head-subtitle">{{userName}}，当前库存状态如下</view>
+    </view>
+    <button class="scan-btn" bindtap="go" data-url="/pages/scan/index">
+      <view class="scan-symbol">⌕</view>
+      <view>扫码</view>
+    </button>
+  </view>
+
+  <view class="stats-grid">
+    <view class="stat-card stat-main">
+      <view class="stat-label">总库存</view>
+      <view class="stat-value">{{stats.totalQty}}</view>
+      <view class="stat-foot">所有物料当前数量</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-label">物料数</view>
+      <view class="stat-value">{{stats.itemCount}}</view>
+      <view class="stat-foot">已建档物料</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-label">低库存</view>
+      <view class="stat-value warn">{{stats.lowStockCount}}</view>
+      <view class="stat-foot">需要关注</view>
+    </view>
+    <view class="stat-card">
+      <view class="stat-label">今日流水</view>
+      <view class="stat-value">{{stats.todayRecords}}</view>
+      <view class="stat-foot">今日操作记录</view>
+    </view>
+  </view>
+
+  <view class="section-title">常用操作</view>
+  <view class="action-grid">
+    <view class="action-card" bindtap="goTab" data-url="/pages/items/index">
+      <view class="action-icon icon-green">查</view>
+      <view class="action-text">物料查询</view>
+    </view>
+    <view class="action-card" bindtap="go" data-url="/pages/purchase-list/index">
+      <view class="action-icon icon-blue">采</view>
+      <view class="action-text">采购订单</view>
+    </view>
+    <view class="action-card" wx:if="{{canManage}}" bindtap="go" data-url="/pages/item-edit/index">
+      <view class="action-icon icon-blue">增</view>
+      <view class="action-text">新增物料</view>
+    </view>
+    <view class="action-card" wx:if="{{canStock}}" bindtap="go" data-url="/pages/stock-in/index">
+      <view class="action-icon icon-blue">入</view>
+      <view class="action-text">入库</view>
+    </view>
+    <view class="action-card" wx:if="{{canStock}}" bindtap="go" data-url="/pages/stock-out/index">
+      <view class="action-icon icon-red">出</view>
+      <view class="action-text">出库</view>
+    </view>
+    <view class="action-card" wx:if="{{canManage}}" bindtap="go" data-url="/pages/stock-check/index">
+      <view class="action-icon icon-amber">盘</view>
+      <view class="action-text">库存盘点</view>
+    </view>
+    <view class="action-card" bindtap="goTab" data-url="/pages/records/index">
+      <view class="action-icon icon-gray">流</view>
+      <view class="action-text">库存流水</view>
+    </view>
+    <view class="action-card" bindtap="goTab" data-url="/pages/low-stock/index">
+      <view class="action-icon icon-amber">警</view>
+      <view class="action-text">低库存提醒</view>
+    </view>
+  </view>
+
+  <view class="row between section-row">
+    <view class="section-title inline-title">最近流水</view>
+    <button class="text-link" bindtap="goTab" data-url="/pages/records/index">查看全部</button>
+  </view>
+  <view wx:if="{{recentRecords.length === 0}}" class="empty">暂无库存流水</view>
+  <view wx:for="{{recentRecords}}" wx:key="_id" class="record-card">
+    <view class="record-rail {{item.type === 'out' || item.type === 'loss' ? 'rail-red' : ''}}"></view>
+    <view class="record-body">
+      <view class="row between">
+        <view class="record-name">{{item.itemCode}} {{item.itemName}}</view>
+        <view class="tag {{item.type === 'out' || item.type === 'loss' ? 'tag-danger' : 'tag-blue'}}">{{item.typeLabel}}</view>
+      </view>
+      <view class="record-line">数量 {{item.quantity}}，库存 {{item.beforeQty}} -> {{item.afterQty}}</view>
+      <view class="muted record-line">{{item.operatorName}} · {{item.createdAtText}}</view>
+    </view>
+  </view>
+</view>

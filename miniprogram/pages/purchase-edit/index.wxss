@@ -1,0 +1,107 @@
+.form-section-title {
+  margin-bottom: 22rpx;
+  color: #263241;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.two-col,
+.three-col {
+  display: flex;
+  gap: 16rpx;
+}
+
+.two-col .field,
+.three-col .field {
+  flex: 1;
+  min-width: 0;
+}
+
+.section-row {
+  margin-top: 4rpx;
+}
+
+.inline-title {
+  margin-bottom: 16rpx;
+}
+
+.text-link {
+  min-width: 120rpx;
+  height: 56rpx;
+  color: #1f7a5b;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.line-card {
+  margin-bottom: 18rpx;
+  padding: 22rpx;
+  border: 1rpx solid #e4e9ef;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.line-head {
+  margin-bottom: 16rpx;
+}
+
+.line-title {
+  color: #263241;
+  font-size: 28rpx;
+  font-weight: 900;
+}
+
+.line-remove {
+  min-width: 96rpx;
+  height: 52rpx;
+  color: #b84040;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+}
+
+.code-row .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.fill-btn {
+  flex: 0 0 112rpx;
+  width: 112rpx;
+  min-height: 88rpx;
+  margin-left: 12rpx;
+  font-size: 26rpx;
+}
+
+.amount-box {
+  display: flex;
+  align-items: center;
+  min-height: 88rpx;
+  padding: 0 24rpx;
+  border-radius: 8rpx;
+  color: #1f7a5b;
+  background: #e7f5ee;
+  font-size: 30rpx;
+  font-weight: 900;
+}
+
+.total-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20rpx;
+  padding: 24rpx;
+  border-radius: 8rpx;
+  color: #ffffff;
+  background: #263241;
+  font-weight: 800;
+}
+
+.total-value {
+  font-size: 40rpx;
+  font-weight: 900;
+}

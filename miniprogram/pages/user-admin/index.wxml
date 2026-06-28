@@ -1,0 +1,61 @@
+<view class="page safe-bottom">
+  <view class="page-head">
+    <view class="head-copy">
+      <view class="eyebrow">账号权限</view>
+      <view class="title">用户管理</view>
+    </view>
+    <view class="count-pill">{{users.length}} 人</view>
+  </view>
+
+  <view class="notice-card">
+    <view class="notice-title">角色说明</view>
+    <view class="notice-line">管理员：管理物料、用户、修正库存、查看所有数据</view>
+    <view class="notice-line">仓库人员：入库、出库、查询库存、查看流水</view>
+    <view class="notice-line">查看人员：只能查看库存和流水</view>
+  </view>
+
+  <button class="btn btn-subtle refresh-btn" loading="{{loading}}" bindtap="loadUsers">刷新用户</button>
+
+  <view wx:if="{{users.length === 0}}" class="empty">暂无用户</view>
+
+  <view wx:for="{{users}}" wx:key="_id" wx:for-index="index" class="user-card">
+    <view class="user-head">
+      <view class="user-main">
+        <view class="name-line">
+          <text class="user-name">{{item.name}}</text>
+          <text wx:if="{{item.isSelf}}" class="tag tag-blue">当前账号</text>
+        </view>
+        <view class="openid mono">{{item.openid}}</view>
+      </view>
+      <view class="tag {{item.activeClass}}">{{item.activeText}}</view>
+    </view>
+
+    <view class="form-row">
+      <view class="field name-field">
+        <view class="label">姓名</view>
+        <input class="input" value="{{item.editName}}" data-index="{{index}}" bindinput="onNameInput" placeholder="输入姓名" />
+      </view>
+      <button class="mini-btn save-btn" data-index="{{index}}" bindtap="saveName">保存</button>
+    </view>
+
+    <view class="meta-grid">
+      <view class="meta-cell">
+        <view class="meta-label">角色</view>
+        <view class="meta-value">{{item.roleName}}</view>
+      </view>
+      <view class="meta-cell">
+        <view class="meta-label">创建时间</view>
+        <view class="meta-value">{{item.createdAtText || '未知'}}</view>
+      </view>
+      <view class="meta-cell">
+        <view class="meta-label">最后登录</view>
+        <view class="meta-value">{{item.lastLoginAtText || '暂无'}}</view>
+      </view>
+    </view>
+
+    <view class="btn-row user-actions">
+      <button class="btn btn-ghost" data-index="{{index}}" bindtap="changeRole">修改角色</button>
+      <button class="btn {{item.active ? 'btn-danger' : 'btn-primary'}}" data-index="{{index}}" bindtap="toggleActive">{{item.statusAction}}</button>
+    </view>
+  </view>
+</view>

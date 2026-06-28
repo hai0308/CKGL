@@ -1,0 +1,65 @@
+.profile-card {
+  display: flex;
+  align-items: center;
+  margin: 8rpx 0 20rpx;
+  padding: 28rpx;
+  border-radius: 8rpx;
+  color: #ffffff;
+  background: #263241;
+}
+
+.profile-card .title {
+  color: #ffffff;
+}
+
+.avatar {
+  width: 116rpx;
+  height: 116rpx;
+  margin-right: 24rpx;
+  border-radius: 8rpx;
+  background: #eef1f5;
+}
+
+.profile-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.openid {
+  margin-top: 10rpx;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 22rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.role-tag {
+  margin-top: 18rpx;
+}
+
+.info-card {
+  margin-bottom: 22rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid #e4e9ef;
+  border-radius: 8rpx;
+  background: #ffffff;
+}
+
+.info-row {
+  min-height: 92rpx;
+  border-bottom: 1rpx solid #eef1f4;
+}
+
+.info-row:last-child {
+  border-bottom: 0;
+}
+
+.info-label {
+  color: #263241;
+  font-weight: 700;
+}
+
+.action-btn {
+  margin-bottom: 16rpx;
+}
